@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Achin ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff6b9d,#ffb6d9,#ffe6f2,#fff8fb);
+position:relative;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:1;
+}
+
+.card{
+
+width:90%;
+max-width:430px;
+background:rgba(255,255,255,.95);
+padding:35px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 20px 40px rgba(0,0,0,.18);
+position:relative;
+z-index:5;
+animation:pop 1s;
+
+}
+
+@keyframes pop{
+
+from{
+transform:scale(.6);
+opacity:0;
+}
+
+to{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+h1{
+
+font-family:'Dancing Script',cursive;
+font-size:3rem;
+color:#ff2d75;
+margin-bottom:8px;
+
+}
+
+h2{
+
+font-size:2rem;
+color:#ff4d88;
+margin-bottom:20px;
+
+}
+
+.main{
+
+line-height:2;
+color:#555;
+font-size:16px;
+
+}
+
+button{
+
+margin-top:25px;
+padding:15px 35px;
+border:none;
+border-radius:50px;
+background:#ff2d75;
+color:white;
+font-size:17px;
+cursor:pointer;
+transition:.3s;
+font-weight:600;
+
+}
+
+button:hover{
+
+background:#ff0f64;
+transform:scale(1.05);
+
+}
+
+.message{
+
+display:none;
+margin-top:30px;
+padding-top:25px;
+border-top:2px dashed #ff9dbd;
+animation:fade 1s;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+.message h3{
+
+font-family:'Dancing Script',cursive;
+font-size:2.2rem;
+color:#ff2d75;
+margin-bottom:15px;
+
+}
+
+.message p{
+
+line-height:1.9;
+color:#555;
+
+}
+
+#giftMessage{
+
+display:none;
+margin-top:30px;
+animation:fade 1s;
+
+}
+
+#giftMessage h2{
+
+font-family:'Dancing Script',cursive;
+font-size:2.7rem;
+color:#ff2d75;
+
+}
+
+#giftMessage p{
+
+font-size:22px;
+line-height:2;
+color:#ff2d75;
+font-weight:600;
+
+}
+
+.footer{
+
+margin-top:25px;
+font-size:14px;
+color:#ff5b91;
+
+}
+
+.heart{
+
+position:absolute;
+bottom:-50px;
+animation:float linear forwards;
+opacity:.8;
+z-index:2;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0) rotate(0deg);
+opacity:0;
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+
+}
+
+}
+
+@media(max-width:500px){
+
+.card{
+
+padding:25px;
+
+}
+
+h1{
+
+font-size:2.4rem;
+
+}
+
+h2{
+
+font-size:1.7rem;
+
+}
+
+button{
+
+width:100%;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="card">
+
+<h1>🎂 HAPPY BIRTHDAY</h1>
+
+<h2>Achin ❤️</h2>
+
+<div class="main">
+
+Pathian nih a thluachuah laam ah in hruai seh law,
+in kilveng peng ko seh.
+
+<br><br>
+
+Na nun chungah lawmhnak he khat law,
+aa nuam mi nun ngei peng ko.
+
+<br><br>
+
+Ma camah,<br>
+ka ca ngai haw. ❤️
+
+</div>
+
+<button id="messageBtn" onclick="showMessage()">
+
+💌 Open My Message
+
+</button>
+
+<div class="message" id="message">
+
+<h3>Just For You ❤️</h3>
+
+<p>
+
+Hope this makes you happy.
+
+<br><br>
+
+I'm deeply sorry that I can't be with you today on your special day.
+
+<br><br>
+
+Wishing you the happiest birthday ever—you truly deserve all the joy in the world.
+
+<br><br>
+
+Sending you the biggest hug.
+
+🤍
+
+</p>
+
+<button id="giftBtn" onclick="showGift()">
+
+🎁 Take Your Gifts
+
+</button>
+
+<div id="giftMessage">
+
+<h2>❤️ I Love You ❤️</h2>
+
+<p>
+
+I Love You.
+
+<br><br>
+
+Kan Dawt Tuk.
+
+❤️
+
+</p>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+Made with ❤️ Especially for Achin
+
+</div>
+
+</div>
+
+<script>
+
+function showMessage(){
+
+document.getElementById("message").style.display="block";
+
+document.getElementById("messageBtn").style.display="none";
+
+}
+
+function showGift(){
+
+document.getElementById("giftMessage").style.display="block";
+
+document.getElementById("giftBtn").style.display="none";
+
+celebrate();
+
+}
+
+/* Floating Hearts */
+
+const hearts=["❤️","💕","💖","💗","💘","💝"];
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(18+Math.random()*20)+"px";
+
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),10000);
+
+}
+
+setInterval(createHeart,350);
+
+/* Extra celebration */
+
+function celebrate(){
+
+for(let i=0;i<80;i++){
+
+setTimeout(createHeart,i*40);
+
+}
+
+}
+
+/* Confetti */
+
+const canvas=document.getElementById("confetti");
+
+const ctx=canvas.getContext("2d");
+
+function resize(){
+
+canvas.width=window.innerWidth;
+
+canvas.height=window.innerHeight;
+
+}
+
+resize();
+
+window.addEventListener("resize",resize);
+
+const colors=[
+
+"#ff2d75",
+"#ffb703",
+"#8ecae6",
+"#219ebc",
+"#06d6a0",
+"#8338ec",
+"#ffd166"
+
+];
+
+const confetti=[];
+
+for(let i=0;i<220;i++){
+
+confetti.push({
+
+x:Math.random()*canvas.width,
+
+y:Math.random()*canvas.height-canvas.height,
+
+size:Math.random()*8+4,
+
+speed:Math.random()*3+2,
+
+angle:Math.random()*360,
+
+rotation:Math.random()*360,
+
+color:colors[Math.floor(Math.random()*colors.length)]
+
+});
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+confetti.forEach(c=>{
+
+ctx.save();
+
+ctx.translate(c.x,c.y);
+
+ctx.rotate(c.rotation*Math.PI/180);
+
+ctx.fillStyle=c.color;
+
+ctx.fillRect(-c.size/2,-c.size/2,c.size,c.size);
+
+ctx.restore();
+
+});
+
+update();
+
+requestAnimationFrame(draw);
+
+}
+
+function update(){
+
+confetti.forEach(c=>{
+
+c.y+=c.speed;
+
+c.x+=Math.sin(c.angle)*0.8;
+
+c.rotation+=2;
+
+c.angle+=0.03;
+
+if(c.y>canvas.height+20){
+
+c.y=-20;
+
+c.x=Math.random()*canvas.width;
+
+}
+
+});
+
+}
+
+draw();
+
+</script>
+
+</body>
+</html>
